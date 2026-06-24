@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método CCR — Corte e Cor Revolucionário</title>
+<meta name="description" content="Curso presencial: mechas e corte em até 3 horas, sem danificar o fio. Primeira turma do Método CCR com Will e Gabriel. Certificado incluso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#B5613C;
+    --terracota-esc:#8F4A2E;
+    --creme:#F3E9D2;
+    --creme-claro:#FBF6EA;
+    --verde-musgo:#4A4B2F;
+    --carvao:#2A2420;
+    --preto:#1A1512;
+    --dourado:#C9A24B;
+    --dourado-claro:#E7C97A;
+    --shadow:0 18px 50px -20px rgba(42,36,32,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--creme-claro);
+    color:var(--carvao);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Playfair Display',serif}
+  .ital{font-family:'Playfair Display',serif;font-style:italic}
+  img{max-width:100%;display:block}
+
+  /* ---------- layout helpers ---------- */
+  section{padding:clamp(64px,9vw,130px) clamp(22px,6vw,90px);position:relative}
+  .wrap{max-width:1120px;margin:0 auto}
+  .bg-terra{background:var(--terracota);color:var(--creme)}
+  .bg-terra-esc{background:var(--terracota-esc);color:var(--creme)}
+  .bg-creme{background:var(--creme-claro);color:var(--carvao)}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.22em;font-size:.74rem;font-weight:600;
+    opacity:.85;margin-bottom:18px;display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+  h2.title{
+    font-family:'Poppins',sans-serif;font-weight:700;
+    font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.08;letter-spacing:-.02em;
+    margin-bottom:26px;
+  }
+  h2.title .ital{font-weight:600}
+  p.lead{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:60ch}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    --c:var(--terracota);
+    position:relative;display:inline-flex;align-items:center;gap:10px;
+    font-weight:600;font-size:1.02rem;letter-spacing:.01em;
+    padding:18px 34px;border-radius:60px;cursor:pointer;border:none;
+    text-decoration:none;overflow:hidden;isolation:isolate;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+    will-change:transform;
+  }
+  .btn .arrow{transition:transform .35s}
+  .btn:hover .arrow{transform:translateX(5px)}
+  .btn::after{ /* sheen */
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);
+    transform:translateX(-130%);transition:transform .7s ease;
+  }
+  .btn:hover::after{transform:translateX(130%)}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-primary{background:var(--creme);color:var(--terracota-esc);box-shadow:var(--shadow)}
+  .btn-dark{background:var(--terracota);color:var(--creme);box-shadow:var(--shadow)}
+  .btn-dark:hover{background:var(--terracota-esc)}
+  .btn-lg{padding:21px 44px;font-size:1.12rem}
+  .link-soft{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .3s}
+  .link-soft:hover{opacity:1}
+
+  /* ---------- header ---------- */
+  /* ---------- urgency bar ---------- */
+  .ubar{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:var(--preto);color:var(--creme);
+    display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;
+    padding:9px 20px;font-size:.84rem;letter-spacing:.01em;
+    border-bottom:1px solid rgba(201,162,75,.35);
+  }
+  .ubar .u-msg{display:inline-flex;align-items:center;gap:9px}
+  .ubar .u-msg .spark{color:var(--dourado-claro);animation:flicker 2.4s infinite}
+  @keyframes flicker{0%,100%{opacity:1}45%{opacity:.55}}
+  .ubar b{color:var(--dourado-claro);font-weight:600}
+  .ubar .cd{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+  .ubar .cd .seg{
+    background:rgba(201,162,75,.16);border:1px solid rgba(201,162,75,.3);
+    border-radius:8px;padding:3px 8px;font-weight:700;min-width:38px;text-align:center;
+    color:var(--creme);font-size:.92rem;
+  }
+  .ubar .cd .seg small{display:block;font-size:.56rem;font-weight:500;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+  .ubar .cd .colon{opacity:.5;font-weight:700}
+  @media(max-width:600px){
+    .ubar{font-size:.76rem;padding:8px 14px;gap:8px 14px}
+    .ubar .cd .seg{min-width:32px;padding:2px 6px;font-size:.82rem}
+  }
+
+  header{
+    position:absolute;top:var(--ubar-h,42px);left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(22px,5vw,60px);
+  }
+  /* ---------- brand lockup (igual à logo) ---------- */
+  .brand{display:inline-grid;grid-template-columns:auto auto;column-gap:9px;align-items:end;color:var(--creme);text-decoration:none;line-height:1}
+  .brand .metodo{
+    display:flex;flex-direction:column;justify-content:center;
+    font-weight:600;font-size:.6rem;letter-spacing:.05em;line-height:1.2;
+    text-align:right;opacity:.95;align-self:center;
+  }
+  .brand .ccr{
+    font-weight:800;font-size:2.05rem;letter-spacing:-.04em;text-transform:uppercase;line-height:.8;
+  }
+  .brand .tag{
+    grid-column:1 / -1;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:.86rem;
+    opacity:.9;letter-spacing:.005em;margin-top:3px;line-height:1;
+  }
+  .brand .metodo,.brand .ccr,.brand .tag{transition:color .4s}
+  header .btn{padding:12px 24px;font-size:.92rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding-top:150px;overflow:hidden;
+    background:radial-gradient(120% 120% at 80% 0%,#c06d44 0%,var(--terracota) 42%,var(--terracota-esc) 100%);
+  }
+  .hero .grain{position:absolute;inset:0;opacity:.07;pointer-events:none;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}
+  .hero .blob.a{width:460px;height:460px;background:#d07c4f;top:-120px;right:-100px}
+  .hero .blob.b{width:380px;height:380px;background:#7a3c24;bottom:-140px;left:-120px;opacity:.6}
+  .hero-inner{position:relative;z-index:2;max-width:920px}
+  .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(243,233,210,.14);border:1px solid rgba(243,233,210,.35);
+    color:var(--creme);padding:9px 18px;border-radius:60px;
+    font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:30px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--creme);box-shadow:0 0 0 0 rgba(243,233,210,.7);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,233,210,.6)}70%{box-shadow:0 0 0 12px rgba(243,233,210,0)}100%{box-shadow:0 0 0 0 rgba(243,233,210,0)}}
+  .hero h1{
+    color:var(--creme);font-weight:800;letter-spacing:-.03em;
+    font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin-bottom:26px;
+  }
+  .hero h1 .word{display:inline-block}
+  .hero h1 .ital{font-weight:600;letter-spacing:-.01em}
+  .hero p.sub{color:var(--creme);opacity:.94;font-size:clamp(1.08rem,2.3vw,1.35rem);max-width:54ch;margin-bottom:38px}
+  .hero p.sub b{font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-bottom:34px}
+  .proof{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--creme);opacity:.9;font-size:.92rem}
+  .proof span{display:inline-flex;align-items:center;gap:8px}
+  .proof svg{width:18px;height:18px;flex:none}
+
+  /* reveal base */
+  .reveal{opacity:0;transform:translateY(34px)}
+  .is-in .reveal,.reveal.is-in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---------- pain ---------- */
+  .pain-list{list-style:none;display:grid;gap:18px;margin:38px 0 30px}
+  .pain-list li{
+    display:flex;gap:18px;align-items:flex-start;
+    background:#fff;border:1px solid #efe4cf;border-radius:18px;
+    padding:22px 24px;box-shadow:0 10px 30px -22px rgba(42,36,32,.4);
+    font-size:1.04rem;
+  }
+  .pain-list .ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(181,97,60,.12);
+    display:grid;place-items:center;color:var(--terracota)}
+  .pain-list .ic svg{width:20px;height:20px}
+  .pain-list b{font-weight:600}
+  .pain-close{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;line-height:1.25;max-width:24ch;margin-top:8px}
+  .pain-close .ital{color:var(--terracota)}
+
+  /* ---------- turn ---------- */
+  .turn-grid{display:grid;gap:40px;align-items:center}
+  .turn-stat{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-top:1px solid rgba(243,233,210,.3);padding-top:34px;margin-top:36px;
+  }
+  .big-num{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(3.4rem,12vw,6.2rem);line-height:.9;letter-spacing:-.04em}
+  .turn-stat .lab{font-size:1.05rem;opacity:.92;max-width:22ch}
+  .turn p{font-size:clamp(1.1rem,2.3vw,1.4rem);max-width:54ch;margin-bottom:18px}
+  .turn .hl{font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:600;line-height:1.25;margin-top:10px}
+  .turn .hl .ital{color:var(--creme)}
+
+  /* ---------- duo banner (premium) ---------- */
+  .duo{
+    position:relative;padding:0;overflow:hidden;
+    background:radial-gradient(120% 130% at 70% 10%,#3a2418 0%,var(--preto) 70%);
+  }
+  .duo .duo-grid{display:grid;grid-template-columns:1.15fr .85fr;min-height:clamp(440px,62vw,640px)}
+  .duo .duo-photo{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(115deg,rgba(26,21,18,.65) 0%,rgba(26,21,18,0) 55%),
+      repeating-linear-gradient(45deg,rgba(201,162,75,.10) 0 16px,rgba(201,162,75,.04) 16px 32px);
+  }
+  .duo .duo-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .duo .ph-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--dourado);opacity:.65;text-align:center;font-size:.86rem;letter-spacing:.04em;padding:24px}
+  .duo .ph-label svg{width:46px;height:46px;opacity:.85}
+  .duo .duo-body{
+    display:flex;flex-direction:column;justify-content:center;gap:22px;
+    padding:clamp(40px,5vw,72px) clamp(28px,5vw,66px);color:var(--creme);
+    position:relative;
+  }
+  .duo .duo-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+    text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:600;color:var(--dourado-claro);
+  }
+  .duo .duo-eyebrow::before{content:"";width:26px;height:1px;background:var(--dourado);opacity:.8}
+  .duo h2{
+    font-weight:700;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;
+  }
+  .duo h2 .gold{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:600;
+    background:linear-gradient(100deg,var(--dourado-claro),var(--dourado));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .duo .names{display:flex;align-items:center;gap:18px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--dourado-claro)}
+  .duo .names .sep{width:42px;height:1px;background:var(--dourado);opacity:.6}
+  .duo p{font-size:1.06rem;opacity:.9;max-width:46ch}
+  .duo .gold-rule{width:60px;height:3px;background:linear-gradient(90deg,var(--dourado),transparent);border-radius:3px}
+
+  /* ---------- mentors ---------- */
+  .mentors-head .eyebrow{color:var(--terracota)}
+  .mentors{display:grid;gap:40px;margin-top:54px}
+  .m-card{
+    display:grid;grid-template-columns:0.85fr 1fr;align-items:stretch;gap:0;
+    background:var(--terracota);color:var(--creme);border-radius:28px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .m-card.flip{grid-template-columns:1fr 0.85fr}
+  .m-card.flip .m-photo{order:2}
+  .m-card.alt{background:var(--verde-musgo)}
+  /* photo slot — troque .m-photo img depois */
+  .m-photo{
+    position:relative;min-height:380px;background:
+      linear-gradient(135deg,rgba(0,0,0,.18),rgba(0,0,0,0)),
+      repeating-linear-gradient(45deg,rgba(243,233,210,.06) 0 14px,rgba(243,233,210,.11) 14px 28px);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .m-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .m-photo .ph-label{
+    position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--creme);opacity:.7;font-size:.82rem;letter-spacing:.04em;text-align:center;padding:20px;
+  }
+  .m-photo .ph-label svg{width:34px;height:34px;opacity:.8}
+  .m-body{padding:clamp(30px,4vw,46px)}
+  .m-card .role{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--dourado-claro);margin-bottom:8px;display:inline-flex;align-items:center;gap:9px}
+  .m-card .role::before{content:"";width:20px;height:1px;background:var(--dourado);opacity:.8}
+  .m-card h3{font-size:clamp(1.7rem,3.2vw,2.2rem);font-weight:700;margin-bottom:16px;letter-spacing:-.02em}
+  .m-card h3 .ital{font-weight:600}
+  .m-card p{font-size:1.04rem;opacity:.95;margin-bottom:14px}
+  .m-card p:last-child{margin-bottom:0}
+  .m-card .placeholder-text{
+    border-left:2px solid rgba(243,233,210,.4);padding-left:16px;font-style:italic;opacity:.78;font-size:.96rem;
+  }
+  .mentors-fecho{text-align:center;font-size:clamp(1.3rem,3.2vw,2rem);font-weight:600;line-height:1.3;max-width:30ch;margin:60px auto 0}
+  .mentors-fecho .ital{color:var(--terracota)}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+  .gphoto{
+    position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;
+    background:repeating-linear-gradient(45deg,rgba(181,97,60,.10) 0 14px,rgba(181,97,60,.16) 14px 28px);
+    display:grid;place-items:center;transition:transform .4s,box-shadow .4s;cursor:default;
+  }
+  .gphoto:hover{transform:translateY(-6px);box-shadow:0 20px 40px -24px rgba(42,36,32,.5)}
+  .gphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .gphoto .ph-label{position:relative;z-index:1;color:var(--terracota);opacity:.55;font-size:.74rem;text-align:center;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .gphoto .ph-label svg{width:26px;height:26px}
+  .gphoto.tall{grid-row:span 1}
+
+  /* ---------- skills grid ---------- */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:46px}
+  .skill{
+    background:rgba(243,233,210,.08);border:1px solid rgba(243,233,210,.22);border-radius:18px;
+    padding:26px 24px;transition:transform .4s,background .4s;
+  }
+  .skill:hover{transform:translateY(-6px);background:rgba(243,233,210,.14)}
+  .skill .n{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;opacity:.6;margin-bottom:12px;display:block}
+  .skill p{font-size:1.02rem}
+
+  /* ---------- included ---------- */
+  .incl{display:grid;gap:16px;margin-top:44px;max-width:680px}
+  .incl li{display:flex;gap:16px;align-items:flex-start;font-size:1.08rem;padding:6px 0}
+  .incl .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--terracota);color:var(--creme);display:grid;place-items:center}
+  .incl .ck svg{width:16px;height:16px}
+  .incl b{font-weight:600}
+
+  /* ---------- details ---------- */
+  .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:46px}
+  .det{
+    background:#fff;border:1px solid #efe4cf;border-radius:18px;padding:26px 24px;
+    box-shadow:0 10px 30px -24px rgba(42,36,32,.4);
+  }
+  .det .ic{width:44px;height:44px;border-radius:12px;background:rgba(181,97,60,.12);color:var(--terracota);display:grid;place-items:center;margin-bottom:16px}
+  .det .ic svg{width:22px;height:22px}
+  .det .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;opacity:.6;margin-bottom:6px}
+  .det .v{font-size:1.18rem;font-weight:600;line-height:1.3}
+
+  /* ---------- scarcity elements ---------- */
+  .seats{
+    display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:rgba(243,233,210,.1);border:1px solid rgba(243,233,210,.28);
+    border-radius:16px;padding:14px 20px;margin-top:30px;
+  }
+  .seats .txt{font-size:.94rem;color:var(--creme)}
+  .seats .txt b{color:var(--dourado-claro);font-weight:700}
+  .seats .pin{width:9px;height:9px;border-radius:50%;background:#e0664f;box-shadow:0 0 0 0 rgba(224,102,79,.6);animation:pulse2 1.8s infinite}
+  @keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(224,102,79,.55)}70%{box-shadow:0 0 0 10px rgba(224,102,79,0)}100%{box-shadow:0 0 0 0 rgba(224,102,79,0)}}
+
+  /* badge 10% perto dos CTAs */
+  .cta-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--dourado);color:var(--preto);font-weight:700;font-size:.82rem;
+    padding:8px 16px;border-radius:60px;letter-spacing:.01em;
+    box-shadow:0 8px 22px -10px rgba(201,162,75,.8);
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .cta-badge .star{font-size:.9rem}
+
+  /* aviso de lote */
+  .lote{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;
+    color:var(--dourado-claro);margin-bottom:22px;
+  }
+  .lote .tick{width:8px;height:8px;border-radius:50%;background:var(--dourado-claro);animation:pulse2 1.8s infinite}
+
+  /* ---------- scarcity / offer ---------- */
+  .offer{text-align:center}
+  .offer .pulse-tag{
+    display:inline-flex;align-items:center;gap:10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;
+    background:rgba(243,233,210,.14);border:1px solid rgba(243,233,210,.4);padding:10px 20px;border-radius:60px;margin-bottom:26px;
+  }
+  .offer .pulse-tag .dot{width:9px;height:9px;border-radius:50%;background:var(--creme);animation:pulse 2s infinite}
+  .offer h2.title{margin-bottom:18px}
+  .offer .fechou{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,4vw,2.3rem);opacity:.92;margin-bottom:30px}
+  .off-box{
+    display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+    background:var(--creme);color:var(--terracota-esc);border-radius:24px;padding:30px 50px;margin:0 auto 38px;box-shadow:var(--shadow);
+  }
+  .off-box .pct{font-weight:800;font-size:clamp(3rem,12vw,5rem);line-height:.9;letter-spacing:-.03em}
+  .off-box .pct small{font-size:.4em;font-weight:700;letter-spacing:0}
+  .off-box .desc{font-weight:600;font-size:1.02rem}
+
+  /* ---------- objection ---------- */
+  .obj{max-width:720px}
+  .obj p{font-size:clamp(1.1rem,2.3vw,1.35rem);margin-bottom:22px}
+  .obj p b{font-weight:600;color:var(--terracota)}
+  .obj p:first-of-type{font-family:'Playfair Display',serif;font-style:italic;opacity:.85}
+
+  /* ---------- final cta ---------- */
+  .final{text-align:center;background:radial-gradient(120% 120% at 50% 0%,#c06d44,var(--terracota) 45%,var(--terracota-esc))}
+  .final h2{color:var(--creme);font-weight:800;font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:22px;max-width:18ch;margin-inline:auto}
+  .final h2 .ital{font-weight:600}
+  .final p{color:var(--creme);opacity:.92;font-size:1.18rem;max-width:46ch;margin:0 auto 38px}
+  .final .hero-cta{justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--carvao);color:var(--creme);padding:60px clamp(22px,6vw,90px) 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start;max-width:1120px;margin:0 auto}
+  footer .brand b{color:var(--creme)}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-links a{color:var(--creme);opacity:.8;text-decoration:none;font-size:.95rem;transition:opacity .3s}
+  .foot-links a:hover{opacity:1}
+  .foot-bottom{max-width:1120px;margin:36px auto 0;padding-top:24px;border-top:1px solid rgba(243,233,210,.16);font-size:.82rem;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:760px){
+    .duo .duo-grid{grid-template-columns:1fr}
+    .duo .duo-photo{min-height:300px}
+    .m-card,.m-card.flip{grid-template-columns:1fr}
+    .m-card.flip .m-photo{order:0}
+    .m-photo{min-height:280px}
+    header .btn .hide-sm{display:none}
+    .off-box{padding:26px 34px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA DE URGÊNCIA -->
+<div class="ubar" id="ubar">
+  <span class="u-msg"><span class="spark">✦</span> Inscrições abrem <b>15 de junho</b> · <b>1º lote</b> com bônus</span>
+  <span class="cd" id="countdown" aria-label="Tempo restante">
+    <span class="seg" data-cd="d">00<small>dias</small></span><span class="colon">:</span>
+    <span class="seg" data-cd="h">00<small>h</small></span><span class="colon">:</span>
+    <span class="seg" data-cd="m">00<small>min</small></span><span class="colon">:</span>
+    <span class="seg" data-cd="s">00<small>s</small></span>
+  </span>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a class="brand" href="#topo" aria-label="Método CCR — Corte e Cor Revolucionário">
+    <span class="metodo">MÉ<br>TO<br>DO</span>
+    <span class="ccr">CCR</span>
+    <span class="tag">corte e cor revolucionário</span>
+  </a>
+  <a class="btn btn-primary" href="[LINK_COMPRA]">Garantir<span class="hide-sm">&nbsp;vaga</span> <span class="arrow">→</span></a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="grain"></div>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="wrap hero-inner">
+    <span class="badge" data-hero="badge"><span class="dot"></span> 1ª turma · presencial · vagas limitadas</span>
+    <h1 data-hero="title">
+      <span class="word">Mechas</span> <span class="word">e</span> <span class="word">corte</span>
+      <span class="word">em</span> <span class="word">até</span> <span class="word ital">3 horas.</span><br>
+      <span class="word">Sem</span> <span class="word">danificar</span> <span class="word">o</span> <span class="word">fio.</span>
+      <span class="word">Faturando</span> <span class="word ital">muito mais.</span>
+    </h1>
+    <p class="sub" data-hero="sub">O <b>método CCR — Corte e Cor Revolucionário</b> une num único curso presencial as técnicas de dois especialistas pra você dominar mechas rápidas e o corte que fideliza — em qualquer curvatura.</p>
+    <div class="hero-cta" data-hero="cta">
+      <a class="btn btn-primary btn-lg" href="[LINK_COMPRA]">Quero garantir minha vaga <span class="arrow">→</span></a>
+      <span class="cta-badge"><span class="star">★</span> 5 primeiras: 10% OFF</span>
+    </div>
+    <div class="seats" data-hero="proof">
+      <span class="pin"></span>
+      <span class="txt">Vagas <b>limitadas</b> · primeira turma</span>
+    </div>
+    <div style="margin-top:18px"><a class="link-soft" href="[LINK_GRUPO]" style="font-size:.92rem">Entrar na lista do grupo</a></div>
+    <div class="proof" style="margin-top:24px">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg> Iluminado em até 2h</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Corte que fideliza</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg> Certificado incluso</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="bg-creme" data-animate>
+  <div class="wrap">
+    <span class="eyebrow reveal">Você se reconhece aqui?</span>
+    <h2 class="title reveal">A insegurança está <span class="ital">travando a sua agenda.</span></h2>
+    <ul class="pain-list">
+      <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span>Quantas vezes você <b>recusou um cabelo com curvatura ou afro</b> com medo de errar a química?</span></li>
+      <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Você faz um corte bom, mas a <b>cliente sai e não volta</b> — e você se cobra por isso.</span></li>
+      <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span>Gasta <b>3, 4 horas num iluminado</b>, usa produto demais e ganha pouco pelo tempo.</span></li>
+      <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Cobra pouco e ainda fica <b>insegura na hora de aumentar o preço</b>.</span></li>
+    </ul>
+    <p class="pain-close reveal">Essa insegurança trava a sua agenda e te faz <span class="ital">perder dinheiro todo mês.</span></p>
+  </div>
+</section>
+
+<!-- A VIRADA -->
+<section class="bg-terra turn" data-animate>
+  <div class="wrap turn-grid">
+    <div>
+      <span class="eyebrow reveal">Existe um caminho mais curto</span>
+      <p class="reveal">A gente já passou por tudo isso. O que mudou foi a <b>técnica</b>.</p>
+      <p class="reveal">Quando o trabalho fica bom de verdade, a <b>cliente paga feliz</b> — porque sabe que não acha igual.</p>
+      <p class="hl reveal">Iluminado + corte finalizados com <span class="ital">economia de produto</span> e <span class="ital">sem danificar o fio</span>, em qualquer curvatura.</p>
+      <div class="turn-stat reveal">
+        <span class="big-num" data-count="3" data-suffix="h">0h</span>
+        <span class="lab">é o tempo pra finalizar mechas <b>e</b> corte com o método CCR.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER DOS DOIS (premium) -->
+<section class="duo" data-animate>
+  <div class="duo-grid">
+    <div class="duo-photo">
+      <!-- TROQUE depois: <img src="will-gabriel.jpg" alt="Will e Gabriel"> -->
+      <div class="ph-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg>
+        <span>Banner com a foto dos dois juntos<br>(trocar depois)</span>
+      </div>
+    </div>
+    <div class="duo-body">
+      <span class="duo-eyebrow reveal">Os mentores</span>
+      <h2 class="reveal">Duas autoridades. <span class="gold">Um método só.</span></h2>
+      <div class="names reveal"><span>Will</span><span class="sep"></span><span>Gabriel</span></div>
+      <div class="gold-rule reveal"></div>
+      <p class="reveal">Cada um é referência na sua técnica — cor e visagismo com o Will, corte e curvatura com o Gabriel. Juntos, eles uniram anos de salão num único curso presencial pra te entregar o que realmente funciona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORES -->
+<section class="bg-creme mentors-head" data-animate>
+  <div class="wrap">
+    <span class="eyebrow reveal">Quem vai te ensinar</span>
+    <h2 class="title reveal">Conheça cada <span class="ital">especialista.</span></h2>
+    <div class="mentors">
+      <article class="m-card reveal" data-from="left">
+        <div class="m-photo">
+          <!-- TROQUE depois: <img src="will.jpg" alt="Will"> -->
+          <div class="ph-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg>
+            <span>Foto do Will<br>(trocar depois)</span>
+          </div>
+        </div>
+        <div class="m-body">
+          <div class="role">Will · Color &amp; Visagismo</div>
+          <h3>Will</h3>
+          <p>Cabeleireiro, colorista e visagista, especialista em cabelos naturais e mega hair.</p>
+          <p>Faço iluminado em até 2 horas, sem danificar o fio. Trabalho onde <span class="ital">não pode existir erro</span> — e é isso que vou te ensinar.</p>
+          <p class="placeholder-text">[ Espaço pro texto que o Will vai mandar — história, autoridade, o que ele ensina. ]</p>
+        </div>
+      </article>
+
+      <article class="m-card alt flip reveal" data-from="right">
+        <div class="m-photo">
+          <!-- TROQUE depois: <img src="gabriel.jpg" alt="Gabriel"> -->
+          <div class="ph-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg>
+            <span>Foto do Gabriel<br>(trocar depois)</span>
+          </div>
+        </div>
+        <div class="m-body">
+          <div class="role">Gabriel · Corte &amp; Curvatura</div>
+          <h3>Gabriel</h3>
+          <p>Cabeleireiro especialista em corte e em cabelos afros e com curvatura.</p>
+          <p>Corte bom todo mundo faz. O que prende a cliente é o corte que parece feito <span class="ital">só pra ela</span>, que realça o rosto.</p>
+          <p class="placeholder-text">[ Espaço pro texto que o Gabriel vai mandar — história, autoridade, o que ele ensina. ]</p>
+        </div>
+      </article>
+    </div>
+    <p class="mentors-fecho reveal">A profissional não precisa de um — precisa <span class="ital">dos dois.</span></p>
+  </div>
+</section>
+
+<!-- GALERIA DE TRABALHOS -->
+<section class="bg-creme" style="padding-top:0" data-animate>
+  <div class="wrap">
+    <span class="eyebrow reveal">Trabalhos &amp; resultados</span>
+    <h2 class="title reveal">O resultado fala <span class="ital">por si.</span></h2>
+    <p class="lead reveal" style="opacity:.75">Antes e depois, mechas e cortes feitos pelos mentores. <b>(imagens serão trocadas depois)</b></p>
+    <div class="gallery">
+      <div class="gphoto reveal"><!-- <img src="trab1.jpg" alt=""> --><div class="ph-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg><span>Foto 1</span></div></div>
+      <div class="gphoto reveal"><!-- <img src="trab2.jpg" alt=""> --><div class="ph-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg><span>Foto 2</span></div></div>
+      <div class="gphoto reveal"><!-- <img src="trab3.jpg" alt=""> --><div class="ph-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg><span>Foto 3</span></div></div>
+      <div class="gphoto reveal"><!-- <img src="trab4.jpg" alt=""> --><div class="ph-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L4 22"/></svg><span>Foto 4</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI DOMINAR -->
+<section class="bg-terra" data-animate>
+  <div class="wrap">
+    <span class="eyebrow reveal">O que você vai dominar</span>
+    <h2 class="title reveal" style="color:var(--creme)">Técnica de verdade, <span class="ital">mastigada</span> pra você aplicar já.</h2>
+    <div class="skills">
+      <div class="skill reveal"><span class="n">01</span><p>Mechas e iluminado em até 2–3h, sem ressecar nem tirar a curvatura.</p></div>
+      <div class="skill reveal"><span class="n">02</span><p>Domínio da química sem danificar o fio.</p></div>
+      <div class="skill reveal"><span class="n">03</span><p>Corte que realça o rosto e <b>fideliza</b> a cliente.</p></div>
+      <div class="skill reveal"><span class="n">04</span><p>Técnica em qualquer curvatura, incluindo cabelo afro.</p></div>
+      <div class="skill reveal"><span class="n">05</span><p>Como economizar produto e ganhar tempo em cada atendimento.</p></div>
+      <div class="skill reveal"><span class="n">06</span><p>Segurança pra cobrar o que você realmente merece.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSO -->
+<section class="bg-creme" data-animate>
+  <div class="wrap">
+    <span class="eyebrow reveal">Como funciona</span>
+    <h2 class="title reveal">Presencial, mão na massa, <span class="ital">do seu lado.</span></h2>
+    <ul class="incl">
+      <li class="reveal"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span>Curso <b>100% presencial</b>, com os mentores acompanhando cada passo.</span></li>
+      <li class="reveal"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Material de apoio (apostila)</b> pra revisar sempre.</span></li>
+      <li class="reveal"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Certificado</b> de conclusão.</span></li>
+      <li class="reveal"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Grupo exclusivo</b> de suporte.</span></li>
+      <li class="reveal"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span>Acompanhamento de perto — <b>são poucas vagas</b>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DETALHES -->
+<section class="bg-creme" style="padding-top:0" data-animate>
+  <div class="wrap">
+    <div class="details">
+      <div class="det reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="k">Data do curso</div><div class="v">13 de julho</div></div>
+      <div class="det reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><div class="k">Inscrições abrem</div><div class="v">15 de junho</div></div>
+      <div class="det reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div class="k">Horário</div><div class="v">9h às 17h</div></div>
+      <div class="det reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="k">Local</div><div class="v">Local novo<br><small style="font-weight:400;opacity:.7">a ser divulgado em breve · aguardando confirmação</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCASSEZ / OFERTA -->
+<section class="bg-terra-esc offer" data-animate>
+  <div class="wrap">
+    <span class="lote reveal"><span class="tick"></span> 1º lote · acaba quando esgotar</span>
+    <h2 class="title reveal" style="color:var(--creme)">Quando fechar, <span class="ital">fechou.</span></h2>
+    <p class="fechou reveal">São <b style="color:var(--dourado-claro)">poucas vagas</b> na primeira turma. A gente quer acompanhar cada aluna de perto.</p>
+    <div class="off-box reveal">
+      <span class="pct" data-count="10" data-suffix="%">0%</span>
+      <span class="desc">As 5 primeiras garantem <b>10% OFF</b></span>
+    </div>
+    <div class="hero-cta" style="justify-content:center;align-items:center;gap:14px 18px">
+      <a class="btn btn-primary btn-lg reveal" href="[LINK_COMPRA]">Garantir minha vaga com desconto <span class="arrow">→</span></a>
+      <span class="cta-badge reveal"><span class="star">★</span> Bônus do 1º lote</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUEBRA DE OBJEÇÃO -->
+<section class="bg-creme" data-animate>
+  <div class="wrap obj">
+    <span class="eyebrow reveal">Por que aqui é diferente</span>
+    <p class="reveal">Sabemos que você já gastou dinheiro em curso que não entregou nada.</p>
+    <p class="reveal">Por isso aqui é diferente: entregamos <b>técnicas exclusivas</b> que desenvolvemos no nosso dia a dia, mastigadas pra você aplicar já no próximo atendimento.</p>
+    <p class="reveal">Você sai <b>dominando a técnica de verdade</b>, com formação, certificado e segurança pra trabalhar e cobrar mais.</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" data-animate>
+  <div class="wrap">
+    <h2 class="reveal">Pronta pra <span class="ital">revolucionar</span> a sua agenda?</h2>
+    <p class="reveal">Primeira turma do método CCR · <b>vagas limitadas</b>. Quem chega primeiro, garante.</p>
+    <div class="hero-cta reveal" style="align-items:center;gap:14px 18px">
+      <a class="btn btn-primary btn-lg" href="[LINK_COMPRA]">Quero minha vaga agora <span class="arrow">→</span></a>
+      <span class="cta-badge"><span class="star">★</span> 5 primeiras: 10% OFF</span>
+    </div>
+    <div class="reveal" style="margin-top:18px"><a class="link-soft" href="[LINK_GRUPO]">Entrar no grupo</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <a class="brand" href="#topo">
+      <span class="metodo">MÉ<br>TO<br>DO</span>
+      <span class="ccr">CCR</span>
+      <span class="tag">corte e cor revolucionário</span>
+    </a>
+    <div>
+      <div style="opacity:.7;font-size:.9rem;margin-bottom:10px">Mentores: William &amp; Gabriel</div>
+      <nav class="foot-links">
+        <a href="[LINK_COMPRA]">Inscrição</a>
+        <a href="[LINK_GRUPO]">Grupo</a>
+        <a href="#topo">Local</a>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Método CCR — Corte e Cor Revolucionário.</span>
+    <span>Local a ser divulgado em breve · SP</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGSAP = typeof gsap !== 'undefined';
+
+  /* ============================================================
+     ⚙️ CONFIGURAÇÃO DE URGÊNCIA — edite aqui os números
+     ============================================================ */
+  var CONFIG = {
+    // Data/hora limite da contagem (ano, mês 0-11, dia, hora, min)
+    // Ex.: abertura das inscrições em 15/06/2026 às 09:00
+    deadline: new Date(2026, 5, 15, 9, 0, 0),
+    rotulo: "para as inscrições"    // não usado visualmente, só referência
+  };
+
+  /* ---------- ajusta altura da barra de urgência ---------- */
+  var ubar = document.getElementById('ubar');
+  function setUbarH(){
+    if(ubar){ document.documentElement.style.setProperty('--ubar-h', ubar.offsetHeight + 'px'); }
+  }
+  setUbarH(); window.addEventListener('resize', setUbarH);
+
+  /* ---------- contagem regressiva ---------- */
+  (function(){
+    var cd = document.getElementById('countdown');
+    if(!cd) return;
+    var segs = {
+      d: cd.querySelector('[data-cd="d"]'),
+      h: cd.querySelector('[data-cd="h"]'),
+      m: cd.querySelector('[data-cd="m"]'),
+      s: cd.querySelector('[data-cd="s"]')
+    };
+    function pad(n){ return (n<10?'0':'')+n; }
+    function setSeg(el,val,label){ if(el){ el.firstChild.nodeValue = pad(val); } }
+    function tick(){
+      var diff = CONFIG.deadline.getTime() - Date.now();
+      if(diff <= 0){
+        cd.innerHTML = '<span class="seg" style="min-width:auto;padding:4px 14px">Inscrições abertas!</span>';
+        clearInterval(timer); return;
+      }
+      var d = Math.floor(diff/86400000);
+      var h = Math.floor(diff%86400000/3600000);
+      var m = Math.floor(diff%3600000/60000);
+      var s = Math.floor(diff%60000/1000);
+      setSeg(segs.d,d); setSeg(segs.h,h); setSeg(segs.m,m); setSeg(segs.s,s);
+    }
+    tick(); var timer = setInterval(tick, 1000);
+  })();
+
+  if(reduce){
+    document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in');});
+    document.querySelectorAll('[data-count]').forEach(function(e){e.textContent = e.getAttribute('data-count') + (e.getAttribute('data-suffix')||'');});
+    return;
+  }
+
+  /* ---------- HERO entrance ---------- */
+  if(hasGSAP){
+    var tl = gsap.timeline({defaults:{ease:'power3.out'}});
+    gsap.set('[data-hero="title"] .word',{yPercent:120,opacity:0});
+    tl.from('[data-hero="badge"]',{y:18,opacity:0,duration:.6},0.1)
+      .to('[data-hero="title"] .word',{yPercent:0,opacity:1,duration:.9,stagger:0.045},0.2)
+      .from('[data-hero="sub"]',{y:24,opacity:0,duration:.7},'-=0.5')
+      .from('[data-hero="cta"]',{y:24,opacity:0,duration:.7},'-=0.45')
+      .from('[data-hero="cta"] .btn',{scale:.92,duration:.5,ease:'back.out(1.7)'},'-=0.45')
+      .from('[data-hero="proof"] span',{y:14,opacity:0,duration:.5,stagger:.1},'-=0.4');
+
+    /* floating blobs */
+    gsap.to('.hero .blob.a',{y:30,x:-20,duration:9,repeat:-1,yoyo:true,ease:'sine.inOut'});
+    gsap.to('.hero .blob.b',{y:-26,x:18,duration:11,repeat:-1,yoyo:true,ease:'sine.inOut'});
+  }
+
+  /* ---------- scroll reveals ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if(hasGSAP && gsap.registerPlugin){ gsap.registerPlugin(ScrollTrigger); }
+
+  if(hasGSAP){
+    document.querySelectorAll('[data-animate]').forEach(function(sec){
+      var items = sec.querySelectorAll('.reveal');
+      gsap.to(items,{
+        opacity:1, y:0, duration:.85, ease:'power3.out', stagger:.09,
+        scrollTrigger:{ trigger:sec, start:'top 78%' }
+      });
+      gsap.set(items,{opacity:0, y:34});
+    });
+
+    /* mentors entrance */
+    document.querySelectorAll('[data-from="left"]').forEach(function(el){
+      gsap.from(el,{x:-40,y:30,opacity:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}});
+    });
+    document.querySelectorAll('[data-from="right"]').forEach(function(el){
+      gsap.from(el,{x:40,y:30,opacity:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}});
+    });
+
+    /* duo banner photo parallax */
+    var duoPhoto = document.querySelector('.duo .duo-photo');
+    if(duoPhoto){
+      gsap.fromTo(duoPhoto,{backgroundPositionY:'0%'},{
+        backgroundPositionY:'14%',ease:'none',
+        scrollTrigger:{trigger:'.duo',start:'top bottom',end:'bottom top',scrub:true}
+      });
+      var duoImg = duoPhoto.querySelector('img');
+      if(duoImg){
+        gsap.fromTo(duoImg,{yPercent:-6,scale:1.08},{yPercent:6,scale:1.08,ease:'none',
+          scrollTrigger:{trigger:'.duo',start:'top bottom',end:'bottom top',scrub:true}});
+      }
+    }
+
+    /* animated counters */
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end = parseFloat(el.getAttribute('data-count'));
+      var suf = el.getAttribute('data-suffix')||'';
+      var obj = {v:0};
+      ScrollTrigger.create({
+        trigger:el, start:'top 85%', once:true,
+        onEnter:function(){
+          gsap.to(obj,{v:end,duration:1.4,ease:'power2.out',
+            onUpdate:function(){ el.textContent = Math.round(obj.v) + suf; }});
+        }
+      });
+    });
+  } else {
+    /* fallback: IntersectionObserver */
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target);} });
+    },{threshold:.15});
+    reveals.forEach(function(e){ io.observe(e); });
+    document.querySelectorAll('[data-count]').forEach(function(e){ e.textContent = e.getAttribute('data-count') + (e.getAttribute('data-suffix')||''); });
+  }
+})();
+</script>
+</body>
+</html>
